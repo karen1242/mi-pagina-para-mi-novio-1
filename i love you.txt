@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Mi Amor 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', cursive;
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    p {
+      font-size: 1.2em;
+      margin: 10px 0;
+      max-width: 500px;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #fff;
+      color: #ff7e79;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #ff7e79;
+      color: white;
+      transform: scale(1.1);
+    }
+
+    .corazon {
+      position: absolute;
+      color: rgba(255,255,255,0.6);
+      animation: flotar 5s linear infinite;
+      font-size: 20px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes flotar {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+    }
+
+    #mensaje-sorpresa {
+      display: none;
+      margin-top: 30px;
+      font-size: 1.4em;
+      background: rgba(255,255,255,0.2);
+      padding: 20px;
+      border-radius: 15px;
+      animation: fadeIn 2s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <h1>💌 Para mi novio más hermoso 💌</h1>
+  <p>
+    Cada día contigo es un capítulo más bonito de mi historia favorita.  
+    Gracias por hacerme sonreír, por tus abrazos y por ser mi lugar seguro. 💫
+  </p>
+  <button onclick="mostrarSorpresa()">Haz clic para ver mi sorpresa 💖</button>
+
+  <div id="mensaje-sorpresa">
+    💕 Te amo con todo mi corazón 💕 <br>
+    <small>Siempre tuya, [tu nombre]</small>
+  </div>
+
+  <script>
+    // Animación de corazones flotantes
+    function crearCorazon() {
+      const corazon = document.createElement('div');
+      corazon.classList.add('corazon');
+      corazon.innerHTML = '💖';
+      corazon.style.left = Math.random() * 100 + 'vw';
+      corazon.style.fontSize = Math.random() * 20 + 10 + 'px';
+      document.body.appendChild(corazon);
+
+      setTimeout(() => corazon.remove(), 5000);
+    }
+
+    setInterval(crearCorazon, 300);
+
+    // Mostrar mensaje sorpresa
+    function mostrarSorpresa() {
+      const mensaje = document.getElementById('mensaje-sorpresa');
+      mensaje.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
